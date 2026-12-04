@@ -48,7 +48,7 @@ Bay read_input() {
     }
 
     return bay;
-}
+} // end of read_input()
 
 // u에서 v로 한 칸 이동할 때의 부호 있는 면적 기여값
 llong weight(int u, int v, int n) {
@@ -57,7 +57,7 @@ llong weight(int u, int v, int n) {
     if (v == u + n) return col;   // 아래로 이동
     if (v == u - n) return -col;  // 위로 이동
     return 0;                     // 수평 이동
-}
+} // end of weight()
 
 vector<llong> build_prefix(const Bay& bay) {
     int total = bay.n * bay.n;
@@ -78,14 +78,13 @@ vector<llong> build_prefix(const Bay& bay) {
             st.emplace(v, u);
         }
     }
-
     return prefix;
-}
+} // end of weight()
 
 llong cycle_area(int u, int v, int n, const vector<llong>& prefix) {
     // 트리 경로 u → v를 따라간 뒤, 새 간선 v → u로 복귀
     return abs(prefix[v] - prefix[u] + weight(v, u, n));
-}
+} // end of cycle_area()
 
 Edge find_edge(const Bay& bay, const vector<llong>& prefix) {
     int n = bay.n;
@@ -109,15 +108,11 @@ Edge find_edge(const Bay& bay, const vector<llong>& prefix) {
     }
 
     return {0, 0};
-}
+} // end of find_edge()
 
-// Driver routine
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
     Bay bay = read_input();
     vector<llong> prefix = build_prefix(bay);
     auto [u, v] = find_edge(bay, prefix);
     cout << u << ' ' << v << '\n';
-}
+} // end of main()
