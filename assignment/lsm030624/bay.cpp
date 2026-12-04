@@ -79,7 +79,7 @@ vector<llong> build_prefix(const Bay& bay) {
         }
     }
     return prefix;
-} // end of weight()
+} // end of build_prefix()
 
 llong cycle_area(int u, int v, int n, const vector<llong>& prefix) {
     // 트리 경로 u → v를 따라간 뒤, 새 간선 v → u로 복귀
